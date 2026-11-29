@@ -20,9 +20,11 @@ E-Mail: {% include kanzlei_email.liquid %}
 
 ### 2. Hosting
 
-Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Beim Abruf der Seiten werden technische Zugriffsdaten – darunter IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite sowie der verwendete Browser – in Server-Logfiles erfasst und nach wenigen Tagen automatisch gelöscht. GitHub verarbeitet diese Daten ausschließlich zur Aufrechterhaltung des Betriebs. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub: [https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement)
+Diese Website wird bei Netlify gehostet (Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA). Beim Abruf der Seiten werden technische Zugriffsdaten – darunter IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite sowie der verwendete Browser – in Server-Logfiles erfasst. Netlify verarbeitet diese Daten in unserem Auftrag zur Auslieferung der Website und zur Aufrechterhaltung eines sicheren und stabilen Betriebs. Die Auslieferung erfolgt über ein weltweites Servernetz; dabei können Daten auch in die USA übermittelt werden.
 
-Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am stabilen Betrieb der Website).
+Netlify ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Für die Übermittlung in die USA liegt damit ein Angemessenheitsbeschluss der EU-Kommission vor (Art. 45 DSGVO); ergänzend verwendet Netlify die EU-Standardvertragsklauseln. Weitere Informationen finden Sie in der Datenschutzerklärung von Netlify: [https://www.netlify.com/privacy/](https://www.netlify.com/privacy/)
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung der Website).
 
 ---
 
