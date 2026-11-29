@@ -1,0 +1,52 @@
+{% comment %}
+  Strukturierte Daten (schema.org) für Google: Kanzlei als LegalService, Anwälte als Person.
+  Anwälte = alle veröffentlichten Seiten mit "person:" im Front Matter.
+  Daten kommen aus site.kanzlei in _config.yml.
+{% endcomment %}
+{% assign k = site.kanzlei %}
+{% assign zip = k.zip_city | split: ' ' | first %}
+{% assign city = k.zip_city | remove_first: zip | strip %}
+{% assign site_url = site.url | append: site.baseurl %}
+{% assign anwaelte = site.pages | where_exp: 'p', 'p.person' %}
+{% capture kanzlei_id %}{{ site_url }}/#kanzlei{% endcapture %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": {{ kanzlei_id | jsonify }},
+        "name": {{ k.name | jsonify }},
+        "alternateName": {{ k.short_name | jsonify }},
+        "url": {{ site_url | append: '/' | jsonify }},
+        "description": {{ site.description | strip | jsonify }},
+        "telephone": {{ k.phone_href | jsonify }},
+        "faxNumber": {{ k.fax | jsonify }},
+        "foundingDate": "{{ k.founded }}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": {{ k.street | jsonify }},
+          "postalCode": {{ zip | jsonify }},
+          "addressLocality": {{ city | jsonify }},
+          "addressCountry": "DE"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": {{ k.geo.lat }}, "longitude": {{ k.geo.lng }} },
+        "openingHours": {{ k.hours_schema | jsonify }},
+        "areaServed": ["Offenbach am Main", "Frankfurt am Main"],
+        "employee": [
+          {% for a in anwaelte %}{ "@id": "{{ site_url }}{{ a.url }}#person" }{% unless forloop.last %}, {% endunless %}{% endfor %}
+        ]
+      }{% for a in anwaelte %},
+      {
+        "@type": "Person",
+        "@id": "{{ site_url }}{{ a.url }}#person",
+        "name": {{ a.title | jsonify }},
+        "jobTitle": {{ a.person.job_title | jsonify }},
+        "knowsAbout": {{ a.person.knows_about | jsonify }},
+        "url": "{{ site_url }}{{ a.url }}",
+        {% if a.profile.image %}"image": "{{ site_url }}/assets/img/{{ a.profile.image }}",{% endif %}
+        "worksFor": { "@id": {{ kanzlei_id | jsonify }} }
+      }{% endfor %}
+    ]
+  }
+</script>

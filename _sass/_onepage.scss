@@ -1,0 +1,1035 @@
+// ---- Urbanist: self-hosted (kein Google Fonts) ----
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/fonts/urbanist-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+// ---- Global Font Override ----
+// Old: Roboto, Roboto Slab (via MDB/Bootstrap default)
+// body, h1, h2, h3, h4, h5, h6, .navbar, .nav-link, p, a { font-family: 'Roboto', sans-serif; }
+
+body,
+h1, h2, h3, h4, h5, h6,
+.navbar, .nav-link,
+p, a, button, input, textarea, select {
+  font-family: 'Urbanist', sans-serif;
+}
+
+// One-Page Layout Styles
+
+// ---- Hero ----
+.op-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background-image: url('/assets/img/hero.jpg');
+  background-size: cover;
+  background-position: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.88) 0%, rgba(15, 28, 46, 0.82) 100%);
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(176, 128, 64, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(176, 128, 64, 0.1) 0%, transparent 40%);
+    z-index: 1;
+  }
+}
+
+.op-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 8rem 1rem 6rem;
+}
+
+.op-hero-text {
+  max-width: 720px;
+
+  h1 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// Überzeile über dem Kanzleinamen
+.op-hero-kicker {
+  display: block;
+  font-size: clamp(0.8rem, 1.6vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $law-accent-light;
+  margin-bottom: 0.75rem;
+}
+
+// Name bleibt einzeilig; Schriftgröße skaliert mit der Viewport-Breite (Text ≈ 12.7em breit)
+.op-hero-name {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 6.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.op-hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+
+  // Fester Umbruch nur auf breiten Bildschirmen, sonst bleibt „Frankfurt –“ allein stehen
+  @media (max-width: 576px) {
+    br { display: none; }
+  }
+}
+
+.op-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.op-hero-call {
+  font-size: 1.15rem;
+
+  i { margin-right: 0.35rem; }
+}
+
+.op-hero-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+
+  i {
+    color: $law-accent-light;
+    margin-right: 0.3rem;
+  }
+}
+
+.op-scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.5rem;
+  animation: op-bounce 2s ease-in-out infinite;
+}
+
+.op-hero-credit {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 1rem;
+  z-index: 2;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+
+  a {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+@keyframes op-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+// ---- Buttons ----
+.op-btn-primary {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: $law-accent;
+  color: #fff !important;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: $law-accent-light;
+    transform: translateY(-2px);
+  }
+}
+
+.op-btn-ghost {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: #fff !important;
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+  }
+}
+
+.op-btn-secondary {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--global-theme-color);
+  color: var(--global-theme-color) !important;
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: var(--global-theme-color);
+    color: #fff !important;
+  }
+}
+
+// ---- Navbar Light Mode Akzent ----
+:root #navbar {
+  border-bottom: 2px solid rgba($law-accent, 0.18);
+}
+
+html[data-theme="dark"] #navbar {
+  border-bottom: none;
+}
+
+// ---- Sections ----
+.op-section {
+  padding: 5rem 0;
+}
+
+.op-section-light {
+  background: var(--global-bg-color);
+}
+
+// Aktuelles-Section heller abheben
+.op-section-white {
+  background: #ffffff;
+
+  html[data-theme="dark"] & {
+    background: var(--global-bg-color);
+  }
+}
+
+.op-section-dark {
+  background: $law-primary;
+
+  .op-section-title {
+    color: #fff;
+  }
+}
+
+.op-section-contact {
+  background: $law-dark-bg;
+
+  .op-section-title {
+    color: #fff;
+  }
+}
+
+.op-section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  color: $law-accent;
+  position: relative;
+  padding-bottom: 1rem;
+
+  .op-section-dark &,
+  .op-section-contact & {
+    color: #fff;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 3rem;
+    height: 3px;
+    background: $law-accent;
+    border-radius: 2px;
+  }
+}
+
+.op-section-more {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+// ---- Rechtsgebiete Cards ----
+.op-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.op-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--global-card-bg-color);
+  border-radius: 4px;
+  padding: 2rem;
+  border-top: 3px solid $law-accent;
+  border-left: 1px solid rgba($law-accent, 0.15);
+  border-right: 1px solid rgba($law-accent, 0.15);
+  border-bottom: 1px solid rgba($law-accent, 0.15);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  text-decoration: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.11);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 1rem 0 0.75rem;
+    color: var(--global-text-color);
+  }
+
+  p {
+    color: var(--global-text-color-light);
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+    flex-grow: 1;
+  }
+}
+
+.op-card-icon {
+  font-size: 2rem;
+  color: $law-accent;
+  line-height: 1;
+}
+
+.op-card-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $law-accent;
+  margin-top: auto;
+}
+
+// ---- Aktuelles / Posts ----
+.op-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.op-post-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &:first-child {
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
+
+.op-post-date {
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  min-width: 6rem;
+}
+
+.op-post-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--global-text-color) !important;
+  text-decoration: none !important;
+  line-height: 1.4;
+
+  &:hover {
+    color: $law-accent !important;
+  }
+}
+
+// ---- Team Cards ----
+.op-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 700px;
+}
+
+.op-team-card {
+  display: block;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none !important;
+  transition: background 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.11);
+    transform: translateY(-4px);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 1rem 0 0.25rem;
+  }
+}
+
+.op-team-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  margin-bottom: 1.25rem;
+  filter: grayscale(20%);
+  transition: filter 0.3s ease;
+
+  .op-team-card:hover & {
+    filter: grayscale(0%);
+  }
+}
+
+.op-team-icon {
+  font-size: 2.5rem;
+  color: $law-accent-light;
+}
+
+.op-team-role {
+  color: $law-accent-light;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 0.5rem;
+}
+
+.op-team-focus {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem;
+}
+
+.op-team-link {
+  color: $law-accent-light;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+// ---- Kontakt ----
+.op-kontakt {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4rem;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.op-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+
+  &:last-child { margin-bottom: 0; }
+
+  &--top { align-items: flex-start; }
+
+  span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+  }
+}
+
+.op-contact-icon {
+  font-size: 1.15rem;
+  color: $law-accent-light;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.op-kontakt-info {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+
+  strong { color: #fff; }
+}
+
+object.op-email-obj {
+  height: 1.25em;
+  aspect-ratio: 200 / 20;
+  vertical-align: middle;
+}
+
+.op-tel {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $law-accent-light !important;
+  text-decoration: none !important;
+
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.op-kontakt-note {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+// ---- Kontakt: Telefon-Hervorhebung ----
+.op-kontakt-call {
+  display: block;
+  margin-bottom: 2rem;
+  padding: 1.1rem 1.4rem;
+  border: 1.5px solid rgba($law-accent-light, 0.45);
+  border-radius: 4px;
+  background: rgba($law-accent-light, 0.08);
+  text-decoration: none !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: rgba($law-accent-light, 0.16);
+    border-color: $law-accent-light;
+  }
+}
+
+.op-kontakt-call-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.op-kontakt-call-num {
+  display: block;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: $law-accent-light;
+  white-space: nowrap;
+}
+
+// ---- Karte ----
+.op-map {
+  width: 100%;
+  height: 420px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+}
+
+.op-map-note {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.35) !important;
+  margin-top: 0.5rem;
+  text-align: right;
+
+  a {
+    color: rgba(255, 255, 255, 0.35) !important;
+    &:hover { color: rgba(255, 255, 255, 0.6) !important; }
+  }
+}
+
+// ---- Scroll Reveal ----
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+
+  &.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Stagger for child cards
+.op-cards .op-card,
+.op-team .op-team-card {
+  &:nth-child(2) { transition-delay: 0.12s; }
+  &:nth-child(3) { transition-delay: 0.24s; }
+}
+
+// ---- Navbar scroll shadow ----
+#navbar.navbar-scrolled {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.13);
+  transition: box-shadow 0.3s ease;
+}
+
+// ---- Kanzlei-Abschnitt ----
+.op-kanzlei {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 4rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.op-kanzlei-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 2rem 2.5rem;
+  border-top: 3px solid $law-accent;
+  border-bottom: 1px solid rgba($law-accent, 0.2);
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-top: none;
+    border-bottom: none;
+    border-left: 3px solid $law-accent;
+    padding-left: 1.25rem;
+  }
+}
+
+.op-kanzlei-since {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: $law-accent;
+  margin-bottom: 0.1rem;
+}
+
+.op-kanzlei-num {
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-weight: 700;
+  color: $law-primary;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  html[data-theme="dark"] & { color: var(--global-text-color); }
+}
+
+.op-kanzlei-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--global-text-color);
+  opacity: 0.45;
+  margin-top: 0.4rem;
+
+  @media (max-width: 768px) { display: none; }
+}
+
+.op-kanzlei-heading {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  color: $law-primary;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+
+  html[data-theme="dark"] & { color: var(--global-text-color); }
+}
+
+.op-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba($law-accent, 0.15);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.op-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $law-primary;
+    margin: 0;
+
+    html[data-theme="dark"] & { color: var(--global-text-color); }
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--global-text-color);
+    opacity: 0.75;
+    margin: 0;
+  }
+}
+
+.op-pillar-icon {
+  font-size: 1.5rem;
+  color: $law-accent;
+  margin-bottom: 0.25rem;
+}
+
+// ---- Rechtsgebiet-Unterseiten ----
+.rg-lead {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  border-left: 3px solid $law-accent;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 2.5rem;
+  color: var(--global-text-color);
+}
+
+.rg-situations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2.5rem;
+}
+
+.rg-situation {
+  padding: 1rem 1.25rem 1.1rem;
+  border: 1px solid rgba($law-accent, 0.18);
+  border-top: 3px solid $law-accent;
+  border-radius: 0 0 3px 3px;
+  background: var(--global-bg-color);
+
+  strong {
+    display: block;
+    color: $law-primary;
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+
+    html[data-theme="dark"] & { color: var(--global-text-color); }
+  }
+
+  p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--global-text-color);
+    opacity: 0.75;
+    margin: 0;
+  }
+}
+
+.rg-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba($law-accent, 0.07);
+  border-radius: 4px;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+}
+
+.rg-btn {
+  white-space: nowrap;
+  padding: 0.65rem 1.4rem;
+  background: $law-accent;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $law-primary;
+    color: #fff !important;
+  }
+}
+
+// ---- Anwaltsprofil ----
+.ra-role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $law-accent;
+  margin-top: -0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ra-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ra-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid $law-accent;
+  border-radius: 2px;
+  color: $law-accent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ra-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+
+  li {
+    padding: 0.5rem 0 0.5rem 1.1rem;
+    border-bottom: 1px solid rgba($law-accent, 0.12);
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: $law-accent;
+    }
+
+    strong { color: $law-primary; }
+
+    html[data-theme="dark"] & strong { color: var(--global-text-color); }
+  }
+}
+
+.ra-contact-card {
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  border-top: 3px solid $law-accent;
+  border-left: 1px solid rgba($law-accent, 0.15);
+  border-right: 1px solid rgba($law-accent, 0.15);
+  border-bottom: 1px solid rgba($law-accent, 0.15);
+  border-radius: 0 0 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ra-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &--top { align-items: flex-start; }
+}
+
+.ra-contact-icon {
+  font-size: 1.05rem;
+  color: $law-accent;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.ra-tel {
+  font-weight: 600;
+  color: $law-accent !important;
+  text-decoration: none !important;
+
+  &:hover { text-decoration: underline !important; }
+}
+
+.ra-contact-btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background: $law-accent;
+  color: #fff !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+  align-self: flex-start;
+
+  &:hover {
+    background: $law-primary;
+    color: #fff !important;
+  }
+}
+
+// ---- Schwebender Telefon-Button (alle Seiten) ----
+.op-float-call {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.2rem 0.75rem 0.9rem;
+  border-radius: 999px;
+  background: $law-accent;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.3s ease;
+
+  &:hover {
+    background: $law-accent-light;
+    transform: translateY(-2px);
+  }
+
+  .op-float-call-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 1.1rem;
+  }
+
+  .op-float-call-text small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    line-height: 1.1;
+  }
+
+  // Ausblenden, solange der Kontaktbereich sichtbar ist (doppelt wäre unnötig)
+  &.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+// Desktop: Klick führt zum Kontaktbereich; Smartphone: Klick ruft direkt an
+.op-float-call--mobile { display: none; }
+
+@media (max-width: 768px) {
+  .op-float-call--desktop { display: none; }
+  .op-float-call--mobile { display: flex; }
+
+  .op-float-call {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+// "Nach oben"-Button nach links, damit er nicht mit dem Telefon-Button kollidiert
+#back-to-top {
+  right: auto !important;
+  left: 1.25rem;
+}
+
+// ---- Telefonnummer in der Navbar ----
+#navbar .nav-phone .nav-link {
+  color: $law-accent !important;
+  font-weight: 700;
+  white-space: nowrap;
+
+  i { margin-right: 0.2rem; }
+}
+
+// ---- Suche (Strg + K): deutsche Fußzeile statt der englischen Standardhinweise ----
+.ninja-footer-de {
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+  border-top: 1px solid var(--global-divider-color);
+}

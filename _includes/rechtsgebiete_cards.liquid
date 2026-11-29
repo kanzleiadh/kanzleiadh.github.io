@@ -1,0 +1,11 @@
+<!-- Rechtsgebiet-Kacheln: Startseite und Übersichtsseite /rechtsgebiete/. Inhalte: _data/rechtsgebiete.yml -->
+<div class="op-cards">
+  {% for rg in site.data.rechtsgebiete %}
+    <a href="{{ rg.url }}" class="op-card{% if include.reveal %} reveal-up{% endif %}">
+      <div class="op-card-icon"><i class="ti {{ rg.icon }}"></i></div>
+      <h3>{{ rg.title | escape }}</h3>
+      <p>{{ rg.teaser }}</p>
+      <span class="op-card-link">Mehr erfahren →</span>
+    </a>
+  {% endfor %}
+</div>

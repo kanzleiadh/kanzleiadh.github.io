@@ -1,0 +1,4 @@
+{% comment %}
+  E-Mail-Adresse als SVG-Grafik (Spam-Schutz). Adresse wird in _config.yml (kanzlei.email) gepflegt.
+{% endcomment %}
+<object class="op-email-obj" data="{{ '/assets/img/email.svg' | relative_url }}" type="image/svg+xml" aria-label="E-Mail-Adresse der Kanzlei">{{ site.kanzlei.email | replace: '@', ' [at] ' | replace: '.', ' [punkt] ' }}</object>

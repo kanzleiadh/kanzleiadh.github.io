@@ -1,0 +1,23 @@
+---
+# Wird von Jekyll verarbeitet: Adresse kommt aus _config.yml (kanzlei.email)
+sitemap: false
+---
+<svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg" style="background-color: #0f1c2e">
+  <style>
+    @font-face {
+      font-family: 'Urbanist';
+      src: url('../fonts/urbanist-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    text {
+      dominant-baseline: middle;
+      font-family: 'Urbanist', sans-serif;
+      font-size: 16px;
+      fill: #ffffff;
+    }
+  </style>
+  <a href="mailto:{{ site.kanzlei.email }}" target="_top">
+    <text x="1" y="50%">{{ site.kanzlei.email }}</text>
+  </a>
+</svg>

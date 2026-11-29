@@ -1,0 +1,32 @@
+{% comment %}
+  Schwebender Telefon-Button (unten rechts, auf allen Seiten).
+  Desktop: Klick springt zum Kontaktbereich der Startseite.
+  Smartphone: Klick startet direkt den Anruf.
+{% endcomment %}
+{% if page.permalink == '/' %}{% assign kontakt_url = '#kontakt' %}{% else %}{% assign kontakt_url = '/#kontakt' | relative_url %}{% endif %}
+<a href="{{ kontakt_url }}" class="op-float-call op-float-call--desktop" aria-label="Kontakt – Telefon {{ site.kanzlei.phone }}">
+  <span class="op-float-call-icon"><i class="ti ti-phone"></i></span>
+  <span class="op-float-call-text"><small>Telefon</small>{{ site.kanzlei.phone }}</span>
+</a>
+<a href="tel:{{ site.kanzlei.phone_href }}" class="op-float-call op-float-call--mobile" aria-label="Kanzlei anrufen: {{ site.kanzlei.phone }}">
+  <span class="op-float-call-icon"><i class="ti ti-phone"></i></span>
+  <span class="op-float-call-text"><small>Jetzt anrufen</small>{{ site.kanzlei.phone }}</span>
+</a>
+{% if page.permalink == '/' %}
+  <script>
+    // Startseite: Button ausblenden, solange die Telefonnummer im Hero oder der Kontaktbereich sichtbar ist
+    (function () {
+      var targets = [document.querySelector('.op-hero-actions'), document.getElementById('kontakt')].filter(Boolean);
+      if (!targets.length || !('IntersectionObserver' in window)) return;
+      var buttons = document.querySelectorAll('.op-float-call');
+      var visible = new Set();
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+        });
+        buttons.forEach(function (btn) { btn.classList.toggle('is-hidden', visible.size > 0); });
+      }, { threshold: 0.2 });
+      targets.forEach(function (t) { observer.observe(t); });
+    })();
+  </script>
+{% endif %}

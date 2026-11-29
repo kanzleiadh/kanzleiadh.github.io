@@ -1,0 +1,37 @@
+# Rechtsgebiete: Reihenfolge, Kacheln (Startseite + /rechtsgebiete/) und Menü-Dropdown.
+# Neues Rechtsgebiet: Seite in _pages/ anlegen und hier eintragen.
+
+- title: "Allgemeines Zivilrecht"
+  url: /rechtsgebiete/allgemeines-zivilrecht/
+  icon: ti-scale
+  teaser: "Streit um Kaufvertrag, Handwerkerleistung oder offene Forderung? Wir vertreten Ihre Interessen – außergerichtlich und vor Gericht."
+
+- title: "Arbeitsrecht"
+  url: /rechtsgebiete/arbeitsrecht/
+  icon: ti-briefcase
+  teaser: "Kündigung, Abmahnung oder Aufhebungsvertrag – wir vertreten Arbeitnehmer und Arbeitgeber."
+
+- title: "Ausländerrecht"
+  url: /rechtsgebiete/auslaenderrecht/
+  icon: ti-world
+  teaser: "Aufenthaltstitel, Familiennachzug oder Einbürgerung – wir begleiten Sie bei Verfahren vor der Ausländerbehörde."
+
+- title: "Bank- & Kapitalmarktrecht"
+  url: /rechtsgebiete/bank-und-kapitalmarktrecht/
+  icon: ti-building-bank
+  teaser: "Geldanlage, Gebühren, Kredit oder Versicherung – wir vertreten Sie bei Streit mit Banken und Versicherern."
+
+- title: "Miet- & WEG-Recht"
+  url: /rechtsgebiete/miet-und-wohnungseigentumsrecht/
+  icon: ti-home
+  teaser: "Mieterhöhung, Kündigung, Nebenkosten, WEG – wir vertreten Vermieter, Mieter und Wohnungseigentümer."
+
+- title: "Verkehrsrecht"
+  url: /rechtsgebiete/verkehrsrecht/
+  icon: ti-car
+  teaser: "Verkehrsunfall, Bußgeldbescheid oder Führerschein in Gefahr? Ein Fachanwalt für Verkehrsrecht vertritt Sie."
+
+- title: "Verwaltungsrecht"
+  url: /rechtsgebiete/verwaltungsrecht/
+  icon: ti-gavel
+  teaser: "Antrag abgelehnt oder belastender Bescheid erhalten? Wir prüfen Widerspruch und Klage."

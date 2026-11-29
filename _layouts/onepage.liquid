@@ -1,0 +1,211 @@
+---
+layout: default
+---
+
+<!-- Hero -->
+<section id="start" class="op-hero">
+  <div class="container op-hero-content">
+    <div class="op-hero-text reveal-up">
+      <h1>
+        <span class="op-hero-kicker">Rechtsanwälte</span>
+        <span class="op-hero-name">Angersbach Dey Heidenreich</span>
+      </h1>
+      <p class="op-hero-subtitle">
+        Ihre Kanzlei in Offenbach am Main und Frankfurt –<br>
+        kompetent, persönlich, klar.
+      </p>
+      <div class="op-hero-actions">
+        <a href="tel:{{ site.kanzlei.phone_href }}" class="op-btn-primary op-hero-call">
+          <i class="ti ti-phone"></i> {{ site.kanzlei.phone }}
+        </a>
+        <a href="#kontakt" class="op-btn-ghost">Kontakt &amp; Anfahrt</a>
+      </div>
+      <ul class="op-hero-facts">
+        <li><i class="ti ti-map-pin"></i> {{ site.kanzlei.street }}, {{ site.kanzlei.zip_city }}</li>
+        <li><i class="ti ti-clock"></i> {{ site.kanzlei.hours }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="op-scroll-hint">
+    <i class="ti ti-chevron-down"></i>
+  </div>
+  <div class="op-hero-credit">Foto: <a href="https://unsplash.com/@xavier_s" target="_blank" rel="noopener">Xavier S.</a> / Unsplash</div>
+</section>
+
+<!-- Kanzlei -->
+<section id="kanzlei" class="op-section op-section-white">
+  <div class="container">
+    <div class="op-kanzlei reveal-up">
+      <div class="op-kanzlei-year">
+        <span class="op-kanzlei-since">Seit</span>
+        <span class="op-kanzlei-num">1928</span>
+        <span class="op-kanzlei-label">in Offenbach am Main</span>
+      </div>
+      <div class="op-kanzlei-text">
+        <h2 class="op-kanzlei-heading">Eine Kanzlei,<br>die Offenbach kennt.</h2>
+        <p>Die Kanzlei Angersbach Dey Heidenreich steht seit fast hundert Jahren für verlässliche Rechtsberatung im Herzen von Offenbach am Main. Über die Jahrzehnte sind Rechtsgebiete und Anwälte hinzugekommen – geblieben ist der Anspruch: nah am Mandanten, klar in der Aussage, konsequent in der Durchsetzung.</p>
+        <p>Wir kennen die Amts- und Landgerichte, die lokalen Behörden und die Lebenswirklichkeit unserer Mandantinnen und Mandanten. Bei uns haben Sie einen festen Ansprechpartner, der Ihren Fall persönlich betreut.</p>
+      </div>
+    </div>
+    <div class="op-pillars">
+      <div class="op-pillar reveal-up">
+        <i class="ti ti-building op-pillar-icon"></i>
+        <h4>Fast 100 Jahre Tradition</h4>
+        <p>Gegründet 1928, fest verwurzelt in Offenbach – wir stehen für Kontinuität und Verlässlichkeit über Generationen.</p>
+      </div>
+      <div class="op-pillar reveal-up">
+        <i class="ti ti-user-heart op-pillar-icon"></i>
+        <h4>Persönlich &amp; direkt</h4>
+        <p>Sie werden von dem Anwalt betreut, der Ihren Fall bearbeitet. Wir nehmen uns Zeit – für die Menschen hinter dem Fall.</p>
+      </div>
+      <div class="op-pillar reveal-up">
+        <i class="ti ti-certificate op-pillar-icon"></i>
+        <h4>Breite Fachkompetenz</h4>
+        <p>Fachanwalt für Verkehrs- und Arbeitsrecht, dazu Zivil-, Miet- und Bankrecht – die Rechtsgebiete, die den Alltag treffen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rechtsgebiete -->
+<section id="rechtsgebiete" class="op-section op-section-light">
+  <div class="container">
+    <h2 class="op-section-title reveal-up">Unsere Rechtsgebiete</h2>
+    {% include rechtsgebiete_cards.liquid reveal=true %}
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="op-section op-section-dark">
+  <div class="container">
+    <h2 class="op-section-title reveal-up">Unsere Anwälte</h2>
+    <div class="op-team">
+      <a href="/rechtsanwaelte/dr-steffen-dey/" class="op-team-card reveal-up">
+        <img src="/assets/img/dey.png" alt="Dr. Steffen Dey" class="op-team-img">
+        <h3>Dr. Steffen Dey</h3>
+        <p class="op-team-role">Rechtsanwalt</p>
+        <p class="op-team-focus">Fachanwalt für Verkehrsrecht · Fachanwalt für Arbeitsrecht · Zivilrecht</p>
+        <span class="op-team-link">Profil ansehen →</span>
+      </a>
+      <a href="/rechtsanwaelte/sascha-froehlig/" class="op-team-card reveal-up">
+        <img src="/assets/img/froehlig.jpg" alt="Sascha Fröhlig" class="op-team-img">
+        <h3>Sascha Fröhlig</h3>
+        <p class="op-team-role">Rechtsanwalt (freier Mitarbeiter)</p>
+        <p class="op-team-focus">Miet- und WEG-Recht · Verkehrsrecht · Verwaltungsrecht · Ausländerrecht · Zivilrecht</p>
+        <span class="op-team-link">Profil ansehen →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Aktuelles: ein-/ausschalten über "aktuelles" in _config.yml -->
+{% if site.aktuelles %}
+<section id="aktuelles" class="op-section op-section-white">
+  <div class="container">
+    <h2 class="op-section-title reveal-up">Aktuelles</h2>
+    <div class="op-posts">
+      {% for post in site.posts limit:3 %}
+        <div class="op-post-item reveal-up">
+          <span class="op-post-date">{{ post.date | date: "%d.%m.%Y" }}</span>
+          <a href="{{ post.url | relative_url }}" class="op-post-title">{{ post.title }}</a>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="op-section-more reveal-up">
+      <a href="/blog/" class="op-btn-secondary">Alle Beiträge</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Kontakt -->
+<section id="kontakt" class="op-section op-section-contact">
+  <div class="container">
+    <h2 class="op-section-title reveal-up">Kontakt</h2>
+    <div class="op-kontakt reveal-up">
+      <div class="op-kontakt-info">
+        <a href="tel:{{ site.kanzlei.phone_href }}" class="op-kontakt-call">
+          <span class="op-kontakt-call-label">Rufen Sie uns an</span>
+          <span class="op-kontakt-call-num"><i class="ti ti-phone"></i> {{ site.kanzlei.phone }}</span>
+        </a>
+        <div class="op-contact-item op-contact-item--top">
+          <i class="ti ti-map-pin op-contact-icon"></i>
+          <div>
+            <strong>{{ site.kanzlei.name }}</strong><br>
+            {{ site.kanzlei.street }}<br>
+            {{ site.kanzlei.zip_city }}
+          </div>
+        </div>
+        <div class="op-contact-item">
+          <i class="ti ti-mail op-contact-icon"></i>
+          {% include kanzlei_email.liquid %}
+        </div>
+        <div class="op-contact-item">
+          <i class="ti ti-printer op-contact-icon"></i>
+          <span>Fax {{ site.kanzlei.fax }}</span>
+        </div>
+        <div class="op-contact-item op-contact-item--top">
+          <i class="ti ti-clock op-contact-icon"></i>
+          <div>
+            {{ site.kanzlei.hours }}<br>
+            <span class="op-kontakt-note">Termine außerhalb nach Vereinbarung</span>
+          </div>
+        </div>
+      </div>
+      <div class="op-kontakt-side">
+        <div class="op-map">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=8.7476%2C50.0999%2C8.7676%2C50.1099&amp;layer=mapnik&amp;marker=50.104881%2C8.757591"
+            title="Standort {{ site.kanzlei.name }}, {{ site.kanzlei.street }}, {{ site.kanzlei.zip_city }}"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="op-map-note">
+          <a href="https://www.openstreetmap.org/?mlat=50.104881&amp;mlon=8.757591#map=17/50.104881/8.757591" target="_blank" rel="noopener">Größere Karte / Route planen</a>
+          · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Scroll reveal via IntersectionObserver
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal-up').forEach(function (el) {
+    observer.observe(el);
+  });
+
+  // Navbar shadow when scrolled past hero
+  var navbar = document.getElementById('navbar');
+  if (navbar) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 60) {
+        navbar.classList.add('navbar-scrolled');
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+      }
+    }, { passive: true });
+  }
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        var offset = (navbar ? navbar.offsetHeight : 70) + 8;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+}());
+</script>
