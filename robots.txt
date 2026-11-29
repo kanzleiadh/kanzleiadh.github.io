@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://kanzleiadh.github.io/sitemap.xml
+Sitemap: https://dey-heidenreich.de/sitemap.xml
